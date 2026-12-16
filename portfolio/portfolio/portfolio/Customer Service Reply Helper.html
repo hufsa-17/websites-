@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Customer Service Reply Helper</title>
+<meta name="claude:search" content="Customer service reply helper with empathetic templates for delays, complaints and refunds. Pick a case, enter a name and copy the reply.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{--bg:#f7f8fb;--ink:#231b33;--mute:#5d576b;--band:#46245c;--a:#0d6e6a;--line:#dcd9e5;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17121f;--ink:#f0ecf6;--mute:#b8b0c7;--band:#38204a;--a:#6fd0c8;--line:#372e45;--card:#221b2e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17121f;--ink:#f0ecf6;--mute:#b8b0c7;--band:#38204a;--a:#6fd0c8;--line:#372e45;--card:#221b2e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:32px 0}header a{color:#fff}.w{max-width:900px;margin:auto;padding:0 20px}h1{margin:0;font-size:2rem}header p{margin:4px 0 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}h2{margin:0 0 8px;font-size:1.2rem}.m{color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select,textarea,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}button{background:var(--a);color:#fff;border:0;font-weight:600;cursor:pointer}
+textarea{width:100%;min-height:150px}.ov{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:left;border-top:1px solid var(--line)}
+.bar{height:12px;background:var(--a);border-radius:3px}.tl div{border-left:4px solid var(--a);padding-left:10px;margin:10px 0}</style></head><body>
+<header><div class="w"><h1>Customer Service Reply Helper</h1><p>Customer service project · <a href="https://claude.ai/artifact/LsP2NeHKox7FDLiPve7GKR">← Back to my projects</a></p></div></header>
+<main class="w"><div class="c"><h2>Choose a situation</h2><div class="g"><select id="t" onchange="mk()"><option value="0">Delayed order</option><option value="1">Complaint</option><option value="2">Refund request</option></select><input id="nm" placeholder="Customer name" oninput="mk()"></div>
+<p class="m">Edit the text, then select it and copy.</p><textarea id="o"></textarea></div></main><script>const T=[`Dear {n},\n\nThank you for your patience, and I am sorry your order is delayed. I understand how frustrating this is. I have checked with our team and you will receive it by [date]. I will update you if anything changes.\n\nKind regards,\nHufsa`,
+`Dear {n},\n\nThank you for telling us about this. I am sorry for the experience you had and I understand why you are upset. I would like to put it right: [solution]. Please let me know if that works for you.\n\nKind regards,\nHufsa`,
+`Dear {n},\n\nThank you for contacting us. I am sorry the product did not meet your expectations. I have started your refund of [amount]. It usually arrives in 5 to 7 working days. Please reply if you need anything else.\n\nKind regards,\nHufsa`];
+function mk(){document.getElementById('o').value=T[document.getElementById('t').value].replace('{n}',document.getElementById('nm').value||'[Name]')}mk()</script></body></html>

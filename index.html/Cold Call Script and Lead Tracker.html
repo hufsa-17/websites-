@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cold Call Script and Lead Tracker</title>
+<meta name="claude:search" content="Cold call script for selling IT and website services plus a lead and follow-up tracker with status. Sales tool by Hufsa Ashfaq.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>:root{--bg:#f7f8fb;--ink:#231b33;--mute:#5d576b;--band:#46245c;--a:#0d6e6a;--line:#dcd9e5;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17121f;--ink:#f0ecf6;--mute:#b8b0c7;--band:#38204a;--a:#6fd0c8;--line:#372e45;--card:#221b2e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17121f;--ink:#f0ecf6;--mute:#b8b0c7;--band:#38204a;--a:#6fd0c8;--line:#372e45;--card:#221b2e;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--band);color:#fff;padding:32px 0}header a{color:#fff}.w{max-width:900px;margin:auto;padding:0 20px}h1{margin:0;font-size:2rem}header p{margin:4px 0 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}h2{margin:0 0 8px;font-size:1.2rem}.m{color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select,textarea,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}button{background:var(--a);color:#fff;border:0;font-weight:600;cursor:pointer}
+textarea{width:100%;min-height:150px}.ov{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:left;border-top:1px solid var(--line)}
+.bar{height:12px;background:var(--a);border-radius:3px}.tl div{border-left:4px solid var(--a);padding-left:10px;margin:10px 0}</style></head><body>
+<header><div class="w"><h1>Cold Call Script and Lead Tracker</h1><p>Sales project · <a href="https://claude.ai/artifact/LsP2NeHKox7FDLiPve7GKR">← Back to my projects</a></p></div></header>
+<main class="w"><div class="c"><h2>Call script: IT and website services</h2><div class="m">
+<p><b>1. Open:</b> “Hi, this is Hufsa from [company]. Do you have two minutes? I help small businesses get a simple, fast website.”</p>
+<p><b>2. Ask:</b> “How do customers find you today? Do you have a website?”</p>
+<p><b>3. Offer:</b> “We build and maintain websites with hosting and support, starting from €900.”</p>
+<p><b>4. Objection (“not interested”):</b> “Understood. May I send a short overview by email?”</p>
+<p><b>5. Close:</b> “Can we book a 15-minute call on [day]?” Thank them and confirm the follow-up.</p></div></div>
+<div class="c"><h2>Lead tracker</h2><div class="g"><input id="n" placeholder="Business name"><select id="s"><option>New</option><option>Called</option><option>Interested</option><option>Follow-up</option><option>Won</option><option>Lost</option></select><input id="d" type="date" aria-label="Follow-up date"><button onclick="add()">Add lead</button></div>
+<div class="ov"><table><thead><tr><th>Business</th><th>Status</th><th>Follow-up</th><th></th></tr></thead><tbody id="b"></tbody></table></div></div></main><script>let L=[];try{L=JSON.parse(localStorage.getItem('leads')||'[]')}catch(e){}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function save(){try{localStorage.setItem('leads',JSON.stringify(L))}catch(e){}}
+function draw(){document.getElementById('b').innerHTML=L.map((l,i)=>`<tr><td>${esc(l.n)}</td><td>${l.s}</td><td>${l.d||'-'}</td><td><button onclick="L.splice(${i},1);save();draw()">Remove</button></td></tr>`).join('')||'<tr><td colspan=4 class=m>No leads yet.</td></tr>'}
+function add(){const n=document.getElementById('n').value.trim();if(!n)return;L.push({n,s:document.getElementById('s').value,d:document.getElementById('d').value});document.getElementById('n').value='';save();draw()}draw()</script></body></html>
